@@ -1,0 +1,35 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "timezone": "America/Chicago",
+  "schedule": ["* 0-4 * * *"],
+  "enabledManagers": ["custom.regex"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "ESPHome esp32-rmt-pwm external component",
+      "managerFilePatterns": ["/^rgbcct-led-controller-(?:5|10)amp\\.factory\\.ya?ml$/"],
+      "matchStrings": [
+        "esp32_rmt_pwm_tag:\\s*\"(?<currentDigest>[0-9a-f]{40})\"\\s*#\\s*(?<currentValue>\\d{2,4}\\.\\d{1,2}\\.\\d+)"
+      ],
+      "depNameTemplate": "esp32-rmt-pwm",
+      "packageNameTemplate": "mikelawrence/esphome-component-esp32-rmt-pwm",
+      "datasourceTemplate": "github-tags",
+      "versioningTemplate": "regex:^(?:20)?(?<major>\\d{2})\\.(?<minor>\\d{1,2})\\.(?<patch>\\d+)$",
+      "autoReplaceStringTemplate": "esp32_rmt_pwm_tag: \"{{{newDigest}}}\"  # {{{newValue}}}"
+    },
+    {
+      "customType": "regex",
+      "description": "ESPHome rgbww-power-limited external component",
+      "managerFilePatterns": ["/^rgbcct-led-controller-(?:5|10)amp\\.factory\\.ya?ml$/"],
+      "matchStrings": [
+        "rgbww_power_limited_tag:\\s*\"(?<currentDigest>[0-9a-f]{40})\"\\s*#\\s*(?<currentValue>\\d{2,4}\\.\\d{1,2}\\.\\d+)"
+      ],
+      "depNameTemplate": "rgbww-power-limited",
+      "packageNameTemplate": "mikelawrence/esphome-component-rgbww-power-limited",
+      "datasourceTemplate": "github-tags",
+      "versioningTemplate": "regex:^(?:20)?(?<major>\\d{2})\\.(?<minor>\\d{1,2})\\.(?<patch>\\d+)$",
+      "autoReplaceStringTemplate": "rgbww_power_limited_tag: \"{{{newDigest}}}\"  # {{{newValue}}}"
+    }
+  ]
+}

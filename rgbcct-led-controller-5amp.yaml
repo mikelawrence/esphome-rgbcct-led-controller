@@ -2,6 +2,8 @@ substitutions:
   # name must be unique across all factory builds in this project and 24 characters or less
   name: "rgbcct-led-controller-5amp"
   friendly_name: "RGBCCT LED Controller 5 Amp"
+  esp32_rmt_pwm_tag: "main"
+  rgbww_power_limited_tag: "main"
 
 esphome:
   name: ${name}
@@ -22,8 +24,8 @@ esp32:
     type: esp-idf
 
 external_components:
-  - source: github://mikelawrence/esphome-component-esp32-rmt-pwm
-  - source: github://mikelawrence/esphome-component-rgbww-power-limited
+  - source: github://mikelawrence/esphome-component-esp32-rmt-pwm@${esp32_rmt_pwm_tag}
+  - source: github://mikelawrence/esphome-component-rgbww-power-limited@${rgbww_power_limited_tag}
 
 # API is a requirement of the dashboard import
 # Grab a key from https://esphome.io/components/api.html
