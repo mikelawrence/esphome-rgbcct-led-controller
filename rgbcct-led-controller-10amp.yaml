@@ -1,14 +1,12 @@
 substitutions:
   # name must be unique across all factory builds in this project and 24 characters or less
-  name: "rgbcct-led-controller-10amp"
+  name: "rgbcct-led-ctrl-10amp"
   friendly_name: "RGBCCT LED Controller 10 Amp"
 
 esphome:
   name: ${name}
   friendly_name: ${friendly_name}
   min_version: 2026.3.3
-  # do not add mac suffix, name length will exceed 24-char max
-  name_add_mac_suffix: false
   on_boot:
     priority: 600
     then:
@@ -33,8 +31,8 @@ api:
   # key:
 
 # OTA is required for Over-the-Air updating
-# If you enable web_server OTA, you should also enable authentication on the web server
-#   otherwise anybody on your network could update your firmware
+# If you enable web_server OTA, you should also enable authentication in the web_server
+#   section below, otherwise anybody on your network could update your firmware
 ota:
   # - platform: web_server
   - platform: esphome
