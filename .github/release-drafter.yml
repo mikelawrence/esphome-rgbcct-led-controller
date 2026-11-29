@@ -10,7 +10,7 @@ categories:
   - title: '💥 Breaking Changes'
     when:
       labels:
-        - 'breaking
+        - 'breaking'
   - title: '🧹 Code Quality Improvements'
     when:
       label: 'quality'
