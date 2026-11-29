@@ -55,6 +55,49 @@ View the [Rev A README](pcb-expansion-rev-a/README.md) or [Rev B README](pcb-exp
 
 [RGBCCT LED Controller GH Pages](https://mikelawrence.github.io/esphome-rgbcct-led-controller/) provides installation and Home Assistant configuration support.
 
+The regular configurations track the external components' `main` branches.
+The factory configurations override these references with release commit
+SHAs, which Renovate updates along with their version comments when new
+component tags are published. The substitutions can also be overridden if
+needed. GitHub Actions updates remain managed by Dependabot.
+
+## Local builds
+
+With Docker Desktop running and PowerShell 7 (`pwsh.exe`) installed, use the
+**ML ESPHome: Build ESPHome test configs** VS Code task. It first runs
+**ML ESPHome: Validate ESPHome component**, which checks all repository YAML
+with the same strict yamllint rules as CI. This configuration repository has
+no component C++, Python, or component-convention checks to run.
+
+The build compiles the normal and factory configurations for both controllers
+with the stable and dev ESPHome images. Each configuration's result is reported
+separately.
+Validation and build progress appear in live, color-coded tables in an
+interactive terminal; redirected output contains the final table only.
+Set `NO_COLOR` to disable colors. Build phases, warning and error counts,
+and per-configuration results and diagnostic counts are shown in the table;
+full output is saved to the logs while the builds run.
+Only the latest validation log and one latest log for each selected build
+and configuration are retained under `.esphome/`. Log names include the ESPHome
+version, reduced configuration name, and run date,
+for example `build-stable-5amp-2026-11-29.log`,
+`build-dev-5amp-factory-2026-11-29.log`, and `validate-2026-11-29.log`.
+Images are downloaded if missing; separate
+Docker volumes retain each version's build and download caches. The
+**ML ESPHome: Clear cached downloads** task removes this project's cache
+volumes, but does not remove shared Docker images.
+
+The same build can be run from PowerShell:
+
+```powershell
+.\.devcontainer\validate.ps1
+.\.devcontainer\build.ps1 -Version stable -Controller all
+```
+
+Omit either build parameter to build all versions or both controllers
+respectively. Running the build script directly does not run validation first.
+Local builds use the external component sources specified in the YAML files.
+
 ## Web Server
 
 Th Web Server is enabled in the current configuration. The default username is `light` and password is `password`. Auth is enabled mainly because manual firmware updates are enabled in the Web Server.

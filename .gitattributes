@@ -4,6 +4,7 @@
 # force these line endings
 *.yaml      text eol=lf
 *.yml       text eol=lf
+.yamllint   text eol=lf
 *.md        text eol=lf diff=markdown
 *.mdx       text eol=lf diff=markdown
 
