@@ -1,12 +1,15 @@
 substitutions:
-  ref: "main"
+  pkg_ref: "main"
+  # External component release commits; these can be overridden.
+  esp32_rmt_pwm_tag: "305737e235598dff65e1b34eda15f30b686d8f7b"  # 26.11.1
+  rgbww_power_limited_tag: "a6d695c026e77dc79659b24c1b04ab39533ba4e2"  # 26.11.1
 
 packages:
   # Include all of the core configuration
   core: !include rgbcct-led-controller-5amp.yaml
 
 dashboard_import:
-  package_import_url: github://mikelawrence/esphome-rgbcct-led-controller/${name}.yaml@${ref}
+  package_import_url: github://mikelawrence/esphome-rgbcct-led-controller/${name}.yaml@${pkg_ref}
   import_full_config: true
 
 esphome:
