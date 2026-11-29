@@ -109,7 +109,7 @@ fan:
 light:
   - platform: esp32_rmt_led_strip
     id: led_status
-    rgb_order: RGB
+    channel_colors: RGB
     pin: GPIO2
     num_leds: 1
     rmt_symbols: 48
