@@ -57,33 +57,23 @@ jobs:
           done
           popd
 
-      - name: Check legacy cutoff date
-        id: legacy_cutoff
-        shell: bash
-        run: |
-          cutoff="2027-01-31"
-          today="$(date +%F)"
-
-          if [[ "$today" > "$cutoff" ]]; then
-            echo "enabled=false" >> "$GITHUB_OUTPUT"
-            echo "Legacy step expired on $cutoff"
-          else
-            echo "enabled=true" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Create older manifest files
-        if: steps.legacy_cutoff.outputs.enabled == 'true'
         run: |-
           set -euo pipefail
+          cutoff="2027-06-30"
+          today="$(date +%F)"
+          if [[ "$today" > "$cutoff" ]]; then
+            echo "Legacy rgbww manifest support expired on $cutoff; remove the Create older manifest files step."
+            exit 0
+          fi
+
           shopt -s nullglob
           pushd output
           version="$(date +%C)${{ inputs.version }}"
-          echo "Creating new manifest.json files..."
-          echo "At some point this should be removed..."
-          echo "Older manifests need a version with a four-digit year: ${{ inputs.version }} -> $version"
+          echo "Creating legacy rgbww manifest.json files..."
           for f in *.manifest.json; do
             # Compute new filename from original
-            fnew=$(sed 's/rgbcct/rgbww/g; s/amp\.manifest/a.manifest/g' <<< "$f")
+            fnew=$(sed 's/rgbcct/rgbww/g; s/-ctrl-/-controller-/g; s/amp\.manifest/a.manifest/g' <<< "$f")
             # Copy original manifest to new name
             cp "$f" "$fnew"
             # Update .version field in the new manifest
@@ -91,6 +81,26 @@ jobs:
             echo "$fnew"
           done
           popd
+
+      - name: Create controller manifest files
+        run: |-
+          set -euo pipefail
+          cutoff="2027-12-31"
+          today="$(date +%F)"
+          if [[ "$today" > "$cutoff" ]]; then
+            echo "Legacy controller manifest support expired on $cutoff; remove the Create controller manifest files step."
+            exit 0
+          fi
+
+          shopt -s nullglob
+          echo "Creating legacy controller manifest.json files..."
+          for f in output/*-ctrl-*.manifest.json; do
+            # Compute new filename from original
+            fnew="${f//-ctrl-/-controller-}"
+            # Copy original manifest to new name
+            cp "$f" "$fnew"
+            echo "$fnew"
+          done
 
       - name: Upload files to release
         env:
