@@ -4,7 +4,21 @@
 
 Use the button below to install pre-built firmware directly to your hardware via USB. You must use Google Chrome or Microsoft Edge to program your device. Firefox does not work.
 
-> This will install version <span id="current-version">loading...</span>.
+<div align="center">
+
+**Version <span id="current-version">Unknown</span>**
+
+| &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; 5A Nominal 10A Short  (Version <span id="current-version">Unknown</span>)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; 10A Nominal 20A Short  (Version <span id="current-version">Unknown</span>)&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; |
+| :---: | :---: |
+| <esp-web-install-button manifest="firmware/rgbcct-led-ctrl-5amp.manifest.json"></esp-web-install-button> | <esp-web-install-button manifest="firmware/rgbcct-led-ctrl-10amp.manifest.json"></esp-web-install-button> |
+
+</div>
+
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+
+# Configuration Notes
+
+Click [Home Assistant configuration page](./home-assistant.html) to learn what's available in Home Assistant.
 
 <script>
 async function loadVersion() {
@@ -28,13 +42,3 @@ async function loadVersion() {
 
 loadVersion();
 </script>
-
-| &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; 5A Nominal 10A Short &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; 10A Nominal 20A Short &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; |
-| :---: | :---: |
-| <esp-web-install-button manifest="firmware/rgbcct-led-ctrl-5amp.manifest.json"></esp-web-install-button> | <esp-web-install-button manifest="firmware/rgbcct-led-ctrl-10amp.manifest.json"></esp-web-install-button> |
-
-<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
-
-# Configuration Notes
-
-Click [Home Assistant configuration page](./home-assistant.html) to learn what's available in Home Assistant.
