@@ -8,7 +8,7 @@ substitutions:
 esphome:
   name: ${name}
   friendly_name: ${friendly_name}
-  min_version: 2026.3.3
+  min_version: 2026.11.0
   on_boot:
     priority: 600
     then:
