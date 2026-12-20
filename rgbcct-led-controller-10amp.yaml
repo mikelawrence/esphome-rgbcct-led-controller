@@ -8,7 +8,7 @@ substitutions:
 esphome:
   name: ${name}
   friendly_name: ${friendly_name}
-  min_version: 2026.3.3
+  min_version: 2026.11.0
   on_boot:
     priority: 600
     then:
@@ -203,28 +203,33 @@ output:
   - platform: ledc
     pin: GPIO4
     id: output_red
-    frequency: 300Hz
+    frequency: 4882Hz
     phase_angle: 0°
+    dithering: true
   - platform: ledc
     pin: GPIO10
     id: output_green
-    frequency: 300Hz
+    frequency: 4882Hz
     phase_angle: 72°
+    dithering: true
   - platform: ledc
     pin: GPIO5
     id: output_blue
-    frequency: 300Hz
+    frequency: 4882Hz
     phase_angle: 144°
+    dithering: true
   - platform: ledc
     pin: GPIO6
     id: output_ww
-    frequency: 300Hz
+    frequency: 4882Hz
     phase_angle: 216°
+    dithering: true
   - platform: ledc
     pin: GPIO3
     id: output_cw
-    frequency: 300Hz
+    frequency: 4882Hz
     phase_angle: 288°
+    dithering: true
 
 sensor:
   - platform: pulse_counter
